@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Karan Secure System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.glow-box {
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px cyan;
+    width: 300px;
+    margin: 20px auto;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 0;
+    background: black;
+    border: 1px solid cyan;
+    color: white;
+    text-align: center;
+}
+
+button {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #00ffd5;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.red-btn {
+    background: red;
+    color: white;
+}
+
+#dashboard, #predictor {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h3>KARAN BHAI 🔐</h3>
+<h1>KARAN THE HACKER ☠️</h1>
+
+<!-- LOGIN -->
+<div class="glow-box" id="loginBox">
+    <h2>LOGIN SYSTEM</h2>
+    
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="glow-box" id="dashboard">
+    <h2>WELCOME</h2>
+
+    <button onclick="register()">REGISTER ACCOUNT</button>
+    <button onclick="already()">I HAVE REGISTERED</button>
+    <button class="red-btn" onclick="logout()">LOGOUT</button>
+
+    <p style="margin-top:20px;">
+        hack developer name = (karan) ☠️ SIGMA HACKER 😈
+    </p>
+</div>
+
+<!-- PREDICTOR -->
+<div class="glow-box" id="predictor">
+    <h2 style="color:lime;">THE LSR PREDICTOR V.6</h2>
+
+    <h3>Enter Last 5 Results</h3>
+
+    <input class="num" placeholder="BIG / SMALL">
+    <input class="num" placeholder="BIG / SMALL">
+    <input class="num" placeholder="BIG / SMALL">
+    <input class="num" placeholder="BIG / SMALL">
+    <input class="num" placeholder="BIG / SMALL">
+
+    <button onclick="getResult()">Get Result</button>
+
+    <h2 id="finalResult" style="color:lime;"></h2>
+
+    <button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+let isRegistered = false;
+
+// LOGIN
+function login() {
+    let pass = document.getElementById("password").value;
+
+    if (pass === "karan") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Wrong Password!";
+    }
+}
+
+// LOGOUT
+function logout() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+}
+
+// TEXT TO SPEECH
+function speak(text) {
+    let msg = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(msg);
+}
+
+// REGISTER
+function register() {
+    isRegistered = true;
+    window.open("https://bdg6.vip//#/register?invitationCode=728285757123", "_blank");
+}
+
+// CHECK REGISTER
+function already() {
+    if (!isRegistered) {
+        speak("please register fast");
+        return;
+    }
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("predictor").style.display = "block";
+}
+
+// BACK
+function back() {
+    document.getElementById("predictor").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+}
+
+// 🔥 FINAL CLEAN PREDICTION
+function getResult() {
+    let inputs = document.querySelectorAll(".num");
+    let values = [];
+
+    inputs.forEach(input => {
+        let val = input.value.trim().toUpperCase();
+
+        if (val === "BIG" || val === "SMALL") {
+            values.push(val);
+        }
+    });
+
+    // ✅ VALIDATION FIX
+    if (values.length !== 5) {
+        document.getElementById("finalResult").innerText = "Enter all 5 values!";
+        return;
+    }
+
+    // COUNT
+    let big = values.filter(v => v === "BIG").length;
+    let small = values.filter(v => v === "SMALL").length;
+
+    let prediction;
+
+    // SIMPLE LOGIC
+    if (big > small) {
+        prediction = "BIG";
+    } else if (small > big) {
+        prediction = "SMALL";
+    } else {
+        prediction = Math.random() > 0.5 ? "BIG" : "SMALL";
+    }
+
+    // ✅ CLEAN RESULT
+    document.getElementById("finalResult").innerText =
+        "Prediction → " + prediction;
+}
+</script>
+
+</body>
+</html>
